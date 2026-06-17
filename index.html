@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Light Switch</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f2f5;
+            padding-top: 50px;
+        }
+        h1 { color: #333; }
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .btn {
+            padding: 20px 40px;
+            font-size: 24px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            color: white;
+            transition: 0.2s;
+        }
+        .on-btn { background-color: #2ec4b6; }
+        .off-btn { background-color: #e71d36; }
+        .btn:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+
+    <h1>💡 Mobile Light Control</h1>
+    <p>Tap a button to control the physical light.</p>
+
+    <div class="btn-container">
+        <button class="btn on-btn" id="onBtn" onclick="turnLight('ON')">TURN ON</button>
+        <button class="btn off-btn" id="offBtn" onclick="turnLight('OFF')">TURN OFF</button>
+    </div>
+<script type="module">
+    // Import Firebase modules
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
+    import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-database.js";
+
+    // Copy this exact object from your Firebase browser window
+    const firebaseConfig = {
+        apiKey: "AIzaSyBpJXZQFSasoexQIVUWjnkrhF2eVqr70fw",
+        authDomain: "smartlightcontrol-68df1.firebaseapp.com",
+        databaseURL: "https://smartlightcontrol-68df1-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "smartlightcontrol-68df1",
+        storageBucket: "smartlightcontrol-68df1.firebasestorage.app",
+        messagingSenderId: "990480454727",
+        appId: "1:990480454727:web:b049d6af3de07e787e8d62"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
+
+    // Make the ON button write "ON" to Firebase
+    document.getElementById('onBtn').addEventListener('click', () => {
+        set(ref(database, 'lightState'), "ON");
+    });
+
+    // Make the OFF button write "OFF" to Firebase
+    document.getElementById('offBtn').addEventListener('click', () => {
+        set(ref(database, 'lightState'), "OFF");
+    });
+</script>
+    
+
+</body>
+</html>
